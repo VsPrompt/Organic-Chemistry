@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A visual introduction to aromatic stability, catalytic hydrogenation of benzene and cyclohexadiene derivatives, and catalyst selection.">
+<title>Catalytic Hydrogenation | Organic Chemistry</title>
+<style>
+:root{
+  --ink:#172536;--muted:#607184;--paper:#f5f8fb;--card:#fff;--line:#dce5ed;
+  --blue:#1769aa;--blue2:#e8f3fb;--teal:#087f75;--teal2:#e7f6f3;
+  --gold:#a86a08;--gold2:#fff4df;--red:#a43c42;--red2:#fff0f0;
+  --shadow:0 12px 34px rgba(27,48,70,.08);--radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--blue);text-underline-offset:3px}
+.wrap{width:min(1120px,calc(100% - 36px));margin:auto}
+.hero{padding:64px 0 48px;background:radial-gradient(circle at 85% 15%,#d9edf9 0,transparent 32%),linear-gradient(135deg,#10283e,#1d4965);color:white}
+.eyebrow{text-transform:uppercase;letter-spacing:.15em;font-size:.76rem;font-weight:800;color:#a8d9ef}
+h1{font-size:clamp(2.35rem,6vw,4.6rem);line-height:1.05;letter-spacing:-.045em;margin:14px 0}
+.hero p{max-width:760px;color:#e0edf5;font-size:1.12rem;margin:16px 0 0}
+.hero-tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:25px}
+.hero-tags span{border:1px solid #66879d;border-radius:999px;padding:6px 12px;font-size:.83rem;color:#eaf5fb}
+main{padding:32px 0 70px}
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:26px;align-items:start}
+nav{position:sticky;top:18px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+nav strong{display:block;margin:0 0 10px}
+nav a{display:block;text-decoration:none;color:var(--muted);padding:7px 8px;border-radius:8px;font-size:.91rem}
+nav a:hover{background:var(--blue2);color:var(--blue)}
+section{scroll-margin-top:20px;margin-bottom:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(20px,3vw,32px);box-shadow:var(--shadow)}
+h2{font-size:1.7rem;line-height:1.2;letter-spacing:-.025em;margin:0 0 14px}
+h3{font-size:1.12rem;margin:22px 0 8px}
+p{margin:10px 0}
+.lead{font-size:1.06rem;color:#405469}
+.kicker{font-size:.76rem;text-transform:uppercase;letter-spacing:.12em;color:var(--blue);font-weight:800;margin-bottom:8px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tile{border:1px solid var(--line);border-radius:14px;padding:17px;background:#fbfdff}
+.tile h3{margin:0 0 6px}
+.note{padding:14px 16px;border-left:4px solid var(--blue);background:var(--blue2);border-radius:0 12px 12px 0;margin:16px 0}
+.warn{border-color:var(--gold);background:var(--gold2)}
+.good{border-color:var(--teal);background:var(--teal2)}
+.bad{border-color:var(--red);background:var(--red2)}
+.chem{background:#f8fbfd;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center;overflow:hidden}
+.chem svg{width:100%;height:auto;max-height:190px}
+.chem figcaption{font-size:.88rem;color:var(--muted);margin-top:5px}
+.reaction{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;margin:18px 0}
+.arrow{text-align:center;color:var(--blue);font-weight:800;min-width:90px}
+.arrow .conditions{display:block;font-size:.78rem;color:var(--muted);font-weight:500;line-height:1.4}
+.formula{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:#edf3f7;border-radius:7px;padding:2px 6px;white-space:nowrap}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.93rem}
+th,td{padding:12px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#f0f5f8;color:#334a60;font-size:.82rem;text-transform:uppercase;letter-spacing:.04em}
+tbody tr:last-child td{border-bottom:0}
+.pill{display:inline-block;border-radius:999px;padding:3px 9px;font-size:.78rem;font-weight:750;background:var(--blue2);color:var(--blue)}
+ul,ol{padding-left:1.25rem}
+li{margin:5px 0}
+.small{font-size:.88rem;color:var(--muted)}
+.rule{font-weight:750;color:#193c59}
+footer{padding:25px 0 45px;color:var(--muted);font-size:.88rem}
+.sources li{margin:9px 0}
+@media(max-width:850px){.layout{grid-template-columns:1fr}nav{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}nav strong{grid-column:1/-1}}
+@media(max-width:620px){.grid2,.grid3{grid-template-columns:1fr}.reaction{grid-template-columns:1fr}.arrow{padding:2px}.hero{padding:48px 0 38px}table{font-size:.84rem}th,td{padding:9px 7px}}
+@media print{body{background:white}.hero{background:#17364e!important;print-color-adjust:exact}.layout{display:block}nav{display:none}.card{box-shadow:none;break-inside:avoid}a{color:inherit}}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="wrap">
+  <div class="eyebrow">Organic chemistry · reaction principles</div>
+  <h1>Catalytic<br>Hydrogenation</h1>
+  <p>Why benzene resists ordinary hydrogenation, how partially hydrogenated rings behave, and how a chemist chooses a catalyst to control selectivity.</p>
+  <div class="hero-tags"><span>Aromaticity</span><span>H₂ addition</span><span>Heterogeneous catalysis</span><span>Selectivity</span></div>
+ </div>
+</header>
+<main class="wrap">
+<div class="layout">
+<nav aria-label="Page contents">
+ <strong>On this page</strong>
+ <a href="#foundation">1. Core idea</a><a href="#aromaticity">2. Aromatic stability</a>
+ <a href="#hydrogenation">3. Hydrogenation</a><a href="#diene">4. Cyclohexadienes</a>
+ <a href="#catalysts">5. Catalyst selection</a><a href="#selectivity">6. Practical rules</a>
+ <a href="#examples">7. Worked examples</a><a href="#sources">References</a>
+</nav>
+<div>
+<section id="foundation" class="card">
+ <div class="kicker">01 · Core idea</div><h2>What is catalytic hydrogenation?</h2>
+ <p class="lead">Hydrogenation adds hydrogen atoms to a multiple bond. In catalytic hydrogenation, a metal surface helps split H₂ and deliver hydrogen to an unsaturated substrate.</p>
+ <div class="grid2">
+  <div class="tile"><h3>Net transformation</h3><p><span class="formula">C=C + H₂ → H–C–C–H</span></p><p class="small">A carbon–carbon π bond is consumed and two C–H σ bonds are formed.</p></div>
+  <div class="tile"><h3>Typical conditions</h3><p>H₂ gas, a metal catalyst (often Pd, Pt, or Ni), and a solvent compatible with the substrate and catalyst.</p><p class="small">Pressure, temperature, solvent, and catalyst loading affect rate and selectivity.</p></div>
+ </div>
+ <div class="note"><strong>Key distinction:</strong> the catalyst changes the reaction pathway and rate; it does not change the overall thermodynamic equilibrium. Hydrogenation is generally exothermic for ordinary alkenes.</div>
+</section>
+
+<section id="aromaticity" class="card">
+ <div class="kicker">02 · Aromaticity</div><h2>Why benzene is unusually stable</h2>
+ <p>Benzene is a planar, cyclic, fully conjugated ring. Each of its six carbon atoms contributes one p orbital; the six p orbitals overlap around the ring to form a delocalized π system containing six π electrons.</p>
+ <div class="grid2">
+  <figure class="chem">
+   <svg viewBox="0 0 300 190" role="img" aria-label="Benzene ring with alternating double bonds">
+    <polygon points="150,28 218,67 218,123 150,162 82,123 82,67" fill="none" stroke="#243b50" stroke-width="3"/>
+    <path d="M150 40 L207 73 M207 117 L150 150 M93 117 L93 73" stroke="#1769aa" stroke-width="3" fill="none"/>
+    <g fill="#172536" font-size="15" font-weight="700"><text x="150" y="17" text-anchor="middle">C</text><text x="234" y="68">C</text><text x="234" y="133">C</text><text x="150" y="184" text-anchor="middle">C</text><text x="52" y="133">C</text><text x="52" y="68">C</text></g>
+    <text x="150" y="100" text-anchor="middle" font-size="12" fill="#607184">3 π bonds</text>
+   </svg>
+   <figcaption>Kekulé representation: two equivalent alternating-bond drawings can be written.</figcaption>
+  </figure>
+  <figure class="chem">
+   <svg viewBox="0 0 300 190" role="img" aria-label="Benzene ring with a circle representing delocalized pi electrons">
+    <polygon points="150,28 218,67 218,123 150,162 82,123 82,67" fill="none" stroke="#243b50" stroke-width="3"/>
+    <circle cx="150" cy="95" r="42" fill="none" stroke="#087f75" stroke-width="5"/>
+    <text x="150" y="101" text-anchor="middle" font-size="13" fill="#087f75" font-weight="700">6 π e⁻</text>
+   </svg>
+   <figcaption>A circle is a shorthand for the delocalized π-electron system.</figcaption>
+  </figure>
+ </div>
+ <h3>Hückel's rule</h3>
+ <p>A planar, cyclic, continuously conjugated π system is aromatic when it contains <span class="rule">4n + 2 π electrons</span> (n = 0, 1, 2, …). Benzene has six π electrons (n = 1), so it is aromatic.</p>
+ <div class="grid3">
+  <div class="tile"><span class="pill">Planar</span><p>p orbitals can align around the ring.</p></div>
+  <div class="tile"><span class="pill">Cyclic + conjugated</span><p>There is an uninterrupted loop of p orbitals.</p></div>
+  <div class="tile"><span class="pill">6 π electrons</span><p>Meets the 4n + 2 count for n = 1.</p></div>
+ </div>
+ <div class="note good"><strong>Consequence:</strong> benzene is not well described as three isolated alkenes. Its delocalized π system gives extra stabilization (aromatic stabilization), and its C–C bonds are equivalent in the real molecule.</div>
+ <p>That stabilization helps explain why benzene usually undergoes electrophilic aromatic substitution rather than ordinary addition: substitution can restore or retain aromaticity, whereas addition destroys it.</p>
+</section>
+
+<section id="hydrogenation" class="card">
+ <div class="kicker">03 · Benzene hydrogenation</div><h2>Hydrogenating an aromatic ring</h2>
+ <p>Complete hydrogenation converts benzene (C₆H₆) into cyclohexane (C₆H₁₂). Three equivalents of H₂ are required because three π bonds are reduced.</p>
+ <div class="reaction">
+  <figure class="chem">
+   <svg viewBox="0 0 240 150" role="img" aria-label="Benzene structure">
+    <polygon points="120,22 178,55 178,95 120,128 62,95 62,55" fill="none" stroke="#243b50" stroke-width="3"/>
+    <path d="M120 33 L167 60 M167 90 L120 117 M73 90 L73 60" stroke="#1769aa" stroke-width="3"/>
+   </svg><figcaption><strong>Benzene</strong><br>C₆H₆</figcaption>
+  </figure>
+  <div class="arrow">+ 3 H₂ <span class="conditions">Ni, Pt, or Pd<br>heat / pressure as needed</span> ⟶</div>
+  <figure class="chem">
+   <svg viewBox="0 0 240 150" role="img" aria-label="Cyclohexane ring">
+    <polygon points="120,22 178,55 178,95 120,128 62,95 62,55" fill="none" stroke="#087f75" stroke-width="4"/>
+    <text x="120" y="79" text-anchor="middle" font-size="13" fill="#087f75">all single</text>
+   </svg><figcaption><strong>Cyclohexane</strong><br>C₆H₁₂</figcaption>
+  </figure>
+ </div>
+ <p class="formula">C₆H₆ + 3 H₂ → C₆H₁₂</p>
+ <div class="note warn"><strong>Why are stronger conditions often needed?</strong> The reaction sacrifices aromatic stabilization. A benzene ring is therefore much less reactive toward mild catalytic hydrogenation than a typical isolated alkene. Elevated H₂ pressure and/or temperature are commonly used, depending on catalyst and substrate.</div>
+ <h3>Surface-level picture</h3>
+ <ol><li>H₂ adsorbs onto the metal surface and dissociates into surface-bound hydrogen atoms.</li><li>The aromatic substrate adsorbs to the catalyst surface through its π system.</li><li>Hydrogen atoms are transferred to ring carbons in successive steps; the ring becomes progressively less unsaturated.</li><li>The saturated product desorbs from the surface.</li></ol>
+ <p class="small">This is a simplified heterogeneous-catalysis model. Actual mechanisms and rate-limiting steps depend on the metal, support, solvent, coverage, and substrate.</p>
+</section>
+
+<section id="diene" class="card">
+ <div class="kicker">04 · Cyclohexadiene derivatives</div><h2>A diene is not the same as benzene</h2>
+ <p>Cyclohexadienes contain two C=C bonds in a six-membered ring. They have four π electrons, not six. A typical cyclohexadiene ring is not aromatic because the ring is not fully conjugated around all six atoms (and it does not meet the aromatic 4n + 2 count).</p>
+ <div class="grid2">
+  <figure class="chem">
+   <svg viewBox="0 0 300 175" role="img" aria-label="1,3-cyclohexadiene with two conjugated double bonds">
+    <path d="M150 25 L220 65 L220 115 L150 155 L80 115 L80 65 Z" fill="none" stroke="#243b50" stroke-width="3"/>
+    <path d="M150 35 L207 68 M90 69 L90 108" stroke="#1769aa" stroke-width="3" fill="none"/>
+    <text x="150" y="91" text-anchor="middle" font-size="12" fill="#607184">1,3-diene</text>
+   </svg><figcaption>1,3-Cyclohexadiene: conjugated diene, four π electrons.</figcaption>
+  </figure>
+  <figure class="chem">
+   <svg viewBox="0 0 300 175" role="img" aria-label="1,4-cyclohexadiene with isolated double bonds">
+    <path d="M150 25 L220 65 L220 115 L150 155 L80 115 L80 65 Z" fill="none" stroke="#243b50" stroke-width="3"/>
+    <path d="M150 35 L207 68 M90 108 L140 137" stroke="#1769aa" stroke-width="3" fill="none"/>
+    <text x="150" y="91" text-anchor="middle" font-size="12" fill="#607184">1,4-diene</text>
+   </svg><figcaption>1,4-Cyclohexadiene: isolated double bonds (not conjugated).</figcaption>
+  </figure>
+ </div>
+ <p><strong>Hydrogenation stoichiometry:</strong> each ordinary C=C consumes one equivalent of H₂. Thus a cyclohexadiene can be converted to cyclohexene with one equivalent, or to cyclohexane with two equivalents, subject to reaction conditions and selectivity.</p>
+ <div class="reaction">
+  <div class="chem"><strong>Cyclohexadiene</strong><br><span class="small">2 C=C bonds</span></div>
+  <div class="arrow">+ H₂ ⟶<span class="conditions">controlled uptake / suitable catalyst</span></div>
+  <div class="chem"><strong>Cyclohexene</strong><br><span class="small">1 C=C bond remains</span></div>
+ </div>
+ <div class="reaction">
+  <div class="chem"><strong>Cyclohexadiene</strong><br><span class="small">2 C=C bonds</span></div>
+  <div class="arrow">+ 2 H₂ ⟶<span class="conditions">continued hydrogenation</span></div>
+  <div class="chem"><strong>Cyclohexane</strong><br><span class="small">fully saturated</span></div>
+ </div>
+ <div class="note"><strong>Important:</strong> stopping at the alkene stage is not guaranteed merely by adding one equivalent of H₂. A catalyst may hydrogenate one double bond faster than the other, but product mixtures are possible. Monitor hydrogen uptake and analyze the product.</div>
+</section>
+
+<section id="catalysts" class="card">
+ <div class="kicker">05 · Catalyst selection</div><h2>Choosing a hydrogenation catalyst</h2>
+ <p>The “best” catalyst depends on what must be reduced, what must be left untouched, and which functional groups or protecting groups are present.</p>
+ <table>
+  <thead><tr><th>Catalyst</th><th>Common use / character</th><th>Selection considerations</th></tr></thead>
+  <tbody>
+   <tr><td><strong>Pd/C</strong></td><td>Common, active catalyst for alkenes and alkynes; also used for hydrogenolysis of some benzyl protecting groups.</td><td>Often mild and versatile. Can also reduce other reducible groups; sulfur compounds and some amines can poison or inhibit it.</td></tr>
+   <tr><td><strong>Pt / PtO₂</strong></td><td>Broad hydrogenation activity; PtO₂ (Adams' catalyst) is reduced in situ to active platinum.</td><td>Useful for difficult reductions, including aromatic-ring hydrogenation under suitable conditions. Functional-group compatibility must be checked.</td></tr>
+   <tr><td><strong>Raney Ni</strong></td><td>High-surface-area nickel used for hydrogenation and selected hydrogenolysis/reductions.</td><td>Often economical and useful at scale; conditions may be more forcing. Raney nickel can be pyrophoric when dry—keep it wet and follow the supplier's safety instructions.</td></tr>
+   <tr><td><strong>Rh or Ru catalysts</strong></td><td>Can provide useful activity and selectivity in specialized hydrogenations, including some aromatic or asymmetric transformations.</td><td>Ligands, support, solvent, and substrate structure strongly influence selectivity; often chosen for specialized targets.</td></tr>
+  </tbody>
+ </table>
+ <h3>Quick decision guide</h3>
+ <div class="grid2">
+  <div class="tile"><h3>Simple alkene → alkane</h3><p>Pd/C is a common first consideration under mild H₂ conditions, provided other groups are compatible.</p></div>
+  <div class="tile"><h3>Benzene ring → cyclohexyl</h3><p>Consider Pt, Rh, Ru, or Ni systems designed for aromatic-ring hydrogenation; expect conditions more demanding than alkene reduction.</p></div>
+  <div class="tile"><h3>Need chemoselectivity?</h3><p>Compare catalyst families and conditions against every reducible group in the molecule. A catalyst screening experiment may be necessary.</p></div>
+  <div class="tile"><h3>Need partial reduction?</h3><p>Control H₂ equivalents, pressure, temperature, time, and catalyst; do not assume stoichiometry alone guarantees a single product.</p></div>
+ </div>
+ <div class="note warn"><strong>Safety:</strong> hydrogen is highly flammable; pressurized hydrogen equipment requires rated apparatus, leak checks, ventilation, and trained operation. Wet Pd/C and Raney Ni can become hazardous if allowed to dry or mishandled. Never improvise a pressurized hydrogenation setup.</div>
+</section>
+
+<section id="selectivity" class="card">
+ <div class="kicker">06 · Practical rules</div><h2>Rules of thumb for predicting outcomes</h2>
+ <ol>
+  <li><strong>Count π bonds:</strong> one ordinary C=C generally consumes one H₂; one C≡C generally consumes two H₂ for complete reduction to an alkane.</li>
+  <li><strong>Check aromaticity:</strong> benzene is stabilized by aromaticity, so its ring hydrogenation is harder than reduction of a typical isolated alkene.</li>
+  <li><strong>List competing groups:</strong> alkenes, alkynes, nitro groups, carbonyl groups, nitriles, and benzyl protecting groups may react under some catalytic conditions.</li>
+  <li><strong>Consider adsorption:</strong> substrate geometry, steric hindrance, and ability to bind to the metal surface can change rates and stereochemical outcomes.</li>
+  <li><strong>Match catalyst to goal:</strong> activity is not the only criterion—chemoselectivity, stereoselectivity, catalyst poisoning, cost, and safety matter.</li>
+  <li><strong>Verify the product:</strong> use an appropriate analytical method (for example, GC, GC–MS, or NMR) rather than inferring completion from time alone.</li>
+ </ol>
+ <div class="note good"><strong>Stereochemistry note:</strong> heterogeneous catalytic hydrogenation often delivers hydrogen to a surface-bound alkene from the catalyst-facing side (syn addition in the idealized model). In cyclic systems this can influence relative stereochemistry, but substrate conformation and catalyst surface effects determine the actual product distribution.</div>
+</section>
+
+<section id="examples" class="card">
+ <div class="kicker">07 · Worked examples</div><h2>Apply the concepts</h2>
+ <h3>Example A — Cyclohexene to cyclohexane</h3>
+ <p><span class="formula">C₆H₁₀ + H₂ → C₆H₁₂</span></p>
+ <p>There is one C=C bond, so one equivalent of H₂ is required. A common teaching example uses H₂ with Pd/C, Pt, or Ni. This is generally easier than hydrogenating benzene.</p>
+ <h3>Example B — Benzene to cyclohexane</h3>
+ <p><span class="formula">C₆H₆ + 3 H₂ → C₆H₁₂</span></p>
+ <p>Three equivalents of H₂ are required. The ring must lose aromaticity during the transformation, so suitable catalysts and more forcing conditions are generally needed.</p>
+ <h3>Example C — A substituted aromatic ring</h3>
+ <p>Hydrogenating toluene's aromatic ring gives methylcyclohexane in principle:</p>
+ <p><span class="formula">C₆H₅CH₃ + 3 H₂ → C₆H₁₁CH₃</span></p>
+ <p>The methyl substituent remains attached to the ring carbon framework, but other substituents may be reduced, cleaved, or otherwise affected. Catalyst and conditions must be selected for the entire molecule, not just the aromatic ring.</p>
+ <div class="note"><strong>Concept check:</strong> Why is benzene less readily hydrogenated than cyclohexene? Because converting benzene to cyclohexane removes the aromatic π-electron stabilization; cyclohexene has no aromatic stabilization to lose.</div>
+</section>
+
+<section id="sources" class="card">
+ <div class="kicker">Further reading</div><h2>References and source links</h2>
+ <p>These references provide background on aromaticity, hydrogenation, and heterogeneous catalysts. Conditions in real syntheses should be taken from a validated procedure for the exact substrate.</p>
+ <ul class="sources">
+  <li><a href="https://chem.libretexts.org/Bookshelves/Organic_Chemistry" target="_blank" rel="noopener">Chemistry LibreTexts — Organic Chemistry</a> (aromaticity, reactions, and mechanisms).</li>
+  <li><a href="https://www.masterorganicchemistry.com/" target="_blank" rel="noopener">Master Organic Chemistry</a> (organic reaction explanations and hydrogenation concepts).</li>
+  <li><a href="https://pubchem.ncbi.nlm.nih.gov/compound/Benzene" target="_blank" rel="noopener">PubChem — Benzene</a> (compound identity and physicochemical data).</li>
+  <li><a href="https://pubchem.ncbi.nlm.nih.gov/compound/Cyclohexane" target="_blank" rel="noopener">PubChem — Cyclohexane</a> (compound identity and physicochemical data).</li>
+  <li><a href="https://www.organic-chemistry.org/" target="_blank" rel="noopener">Organic Chemistry Portal</a> (reaction and reagent reference).</li>
+ </ul>
+ <p class="small">Educational overview. This page is not an experimental protocol. Hydrogenation conditions are substrate-specific; consult primary literature, catalyst documentation, and institutional safety procedures before laboratory work.</p>
+</section>
+</div>
+</div>
+</main>
+<footer><div class="wrap">Organic Chemistry learning notes · Catalytic hydrogenation · Self-contained HTML with embedded CSS and inline SVG diagrams.</div></footer>
+</body>
+</html>
