@@ -1,0 +1,5 @@
+`catalytic hydrogenation` Organic Chemistry
+
+ basic concepts and rules in organic chemistry, provide graphical representations of molecules and examples.
+benzen ring and cyclohexadiene derivative. explain aromatic stability, catalytic hydrogenation, and catalyst selection.
+ in the form of self-contained html, output a a clean, modern, responsive design with HTML5 and embedded CSS Organic Chemistry/catalytic hydrogenation.html file that is downloadable and viewable in a browser
